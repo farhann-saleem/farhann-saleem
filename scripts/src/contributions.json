@@ -1,0 +1,20 @@
+{
+  "prs": {
+    "hermetoproject/hermeto": 7,
+    "meshery/meshery": 4,
+    "traceroot-ai/traceroot": 2,
+    "jaegertracing/jaeger": 2,
+    "vitessio/vitess": 2,
+    "krkn-chaos/krkn": 1,
+    "chatvector-ai/chatvector-ai": 1
+  },
+  "issues": {
+    "hermetoproject/hermeto": 5,
+    "kubeedge/ianvs": 3,
+    "jaegertracing/jaeger": 2,
+    "traceroot-ai/traceroot": 1,
+    "aiondemand/aiondemand": 1,
+    "chatvector-ai/chatvector-ai": 1,
+    "pycaret/pycaret": 1
+  }
+}
