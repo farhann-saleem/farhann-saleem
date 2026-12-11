@@ -188,7 +188,7 @@ def graph(mode, t):
     style = display() + body() + f"""
 .ti{{font:600 23px Display,sans-serif;text-anchor:middle;fill:{t['text']}}}
 .p{{font:600 16px Body,sans-serif;fill:{t['text']}}}.c{{font:600 14px Body,sans-serif;fill:{t['card']};text-anchor:middle}}
-.a,.b,.fa,.fb,.goo,.tf,.ts,.pop{{animation:14s ease-in-out infinite}}.b,.fb{{opacity:0}}
+.a,.b,.fa,.fb,.goo,.tf,.ts,.pop{{animation:5s ease-in-out infinite}}.b,.fb{{opacity:0}}
 .a{{animation-name:a}}.b{{animation-name:b}}.fa,.fb,.pop{{transform-box:fill-box;transform-origin:center}}.fa{{animation-name:fa}}.fb{{animation-name:fb}}
 .goo{{animation-name:goo;animation-timing-function:step-end}}.tf{{animation-name:tf}}.ts{{animation-name:ts}}.pop{{animation-name:pop}}
 @keyframes a{{0%,42%{{opacity:1;filter:blur(0)}}48%,94%{{opacity:0;filter:blur(8px)}}100%{{opacity:1;filter:blur(0)}}}}
@@ -201,7 +201,7 @@ def graph(mode, t):
 @keyframes pop{{0%,42%{{transform:none}}46%{{transform:scale(1.3)}}50%,92%{{transform:none}}96%{{transform:scale(1.3)}}100%{{transform:none}}}}
 .flow{{fill:none;stroke:{t['text']};stroke-width:2.4;stroke-linecap:round;stroke-dasharray:14 400;animation:flow 4.5s linear infinite}}
 @keyframes flow{{from{{stroke-dashoffset:14}}to{{stroke-dashoffset:-400}}}}
-.ring{{transform-origin:{cx}px {cy}px;animation:ring 4s ease-out infinite,ts 14s ease-in-out infinite}}
+.ring{{transform-origin:{cx}px {cy}px;animation:ring 4s ease-out infinite,ts 5s ease-in-out infinite}}
 @keyframes ring{{from{{opacity:.55;transform:scale(1)}}to{{opacity:0;transform:scale(1.55)}}}}
 @media(prefers-reduced-motion:reduce){{.flow{{opacity:0}}}}"""
 
