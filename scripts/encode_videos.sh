@@ -27,7 +27,7 @@ x, y = (w - 18) * k - pw, (h - 18) * k - ph
 pill = Image.new("RGBA", img.size, (0, 0, 0, 0))
 d = ImageDraw.Draw(pill)
 d.rounded_rectangle((x, y, x + pw, y + ph), radius=ph // 2, fill=(16, 16, 18, 214), outline=(255, 255, 255, 90), width=k)
-d.polygon([(x + 20 * k, y + 13 * k), (x + 20 * k, y + 31 * k), (x + 35 * k, y + 22 * k)], fill=(255, 122, 61, 255))
+d.polygon([(x + 20 * k, y + 13 * k), (x + 20 * k, y + 31 * k), (x + 35 * k, y + 22 * k)], fill=(255, 255, 255, 255))
 d.text((x + 45 * k, y + ph / 2), label, font=font, fill=(255, 255, 255, 255), anchor="lm")
 Image.alpha_composite(pill, img).resize((w, h), Image.LANCZOS).save(out)
 PY
