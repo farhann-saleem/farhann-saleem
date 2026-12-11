@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch: Farhan Saleem</title>
+<meta name="description" content="Videos of RapidFetch and Medigify, the startups Farhan Saleem works on.">
+<link rel="icon" href="media/rapidfetch.png">
+<style>
+@font-face{font-family:Display;font-weight:600;src:url(fonts/unbounded-600.woff2) format("woff2")}
+@font-face{font-family:Body;font-weight:400;src:url(fonts/outfit-400.woff2) format("woff2")}
+@font-face{font-family:Body;font-weight:600;src:url(fonts/outfit-500.woff2) format("woff2")}
+:root{--bg:#0d1117;--text:#f3ece7;--muted:#b4aca6;--line:#38414d;--ember:#ff7a3d}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(60rem 30rem at 50% -8rem,rgba(255,122,61,.16),transparent),var(--bg);color:var(--text);font:400 1.0625rem/1.5 Body,system-ui,sans-serif}
+main{width:min(1080px,100% - 32px);margin:0 auto;padding:24px 0 48px}
+.back{display:inline-block;margin-bottom:20px;color:var(--muted);text-decoration:none}
+.back:hover,.other:hover b{color:var(--ember)}
+.screen{position:relative;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.5)}
+video{display:block;width:100%;max-height:72vh;background:#000}
+#play{position:absolute;inset:0;margin:auto;width:max-content;height:60px;padding:0 28px;border:0;border-radius:30px;background:var(--ember);color:#16181d;font:600 1.125rem Body,system-ui,sans-serif;cursor:pointer}
+#play[hidden]{display:none}
+#play:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.about{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0 40px}
+.about img{width:56px;height:56px;border-radius:13px}
+h1{font:600 1.5rem/1.2 Display,system-ui,sans-serif}
+.about p{color:var(--muted)}
+.visit{margin-left:auto;padding:12px 22px;border:1.5px solid var(--line);border-radius:26px;color:var(--text);font-weight:600;text-decoration:none}
+.visit:hover{border-color:var(--ember)}
+.other{display:flex;align-items:center;gap:16px;color:var(--muted);text-decoration:none}
+.other img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.other b{display:block;color:var(--text);font-weight:600}
+@media(max-width:560px){.visit{margin-left:0;width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="https://github.com/farhann-saleem">&larr; Farhan Saleem on GitHub</a>
+  <div class="screen"><video id="video" controls playsinline preload="auto"></video><button id="play" hidden>Play with sound</button></div>
+  <div class="about"><img id="logo" alt=""><div><h1 id="name"></h1><p id="pitch"></p></div><a class="visit" id="visit"></a></div>
+  <a class="other" id="other"><img alt=""><span>Watch next<b></b></span></a>
+</main>
+<script>
+const VIDEOS = {
+  rapidfetch: { name: "RapidFetch", pitch: "Raw clip in, finished reel out.", site: "rapidfetch.io" },
+  medigify: { name: "Medigify", pitch: "A startup for a cause: exam prep that medical students can afford.", site: "medigify.com" },
+};
+const $ = (id) => document.getElementById(id);
+const video = $("video"), button = $("play");
+
+function show() {
+  const id = VIDEOS[location.hash.slice(1)] ? location.hash.slice(1) : "rapidfetch";
+  const next = Object.keys(VIDEOS).find((key) => key !== id);
+  const item = VIDEOS[id];
+  document.title = `${item.name}: Farhan Saleem`;
+  video.poster = `media/${id}.jpg`;
+  video.src = `media/${id}.mp4`;
+  $("logo").src = `media/${id}.png`;
+  $("name").textContent = item.name;
+  $("pitch").textContent = item.pitch;
+  $("visit").textContent = `Open ${item.site}`;
+  $("visit").href = `https://${item.site}`;
+  $("other").href = `#${next}`;
+  $("other").querySelector("img").src = `media/${next}.jpg`;
+  $("other").querySelector("b").textContent = VIDEOS[next].name;
+  // Browsers may refuse to start with sound until the visitor clicks, so offer one big button.
+  video.play().then(() => { button.hidden = true; }, (error) => { if (error.name === "NotAllowedError") button.hidden = false; });
+  scrollTo(0, 0);
+}
+
+button.onclick = () => video.play();
+video.onplay = () => { button.hidden = true; };
+addEventListener("hashchange", show);
+show();
+</script>
+</body>
+</html>
