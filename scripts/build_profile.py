@@ -32,7 +32,7 @@ THEMES = {
 STARTUPS = [
     dict(id="rapidfetch", height=281, name="RapidFetch", tag="Co-founder", url="rapidfetch.io", url_width=98, logo="rapidfetch.png",
          pitch=["Raw clip in,", "finished reel out."],
-         about=["An AI video editor for Claude and ChatGPT:", "cuts, captions, graphics and sound."]),
+         about=["AI video editor for Claude and ChatGPT:", "cuts, captions, graphics and sound."]),
     dict(id="medigify", height=259, name="Medigify", tag="Medigify is a startup for a cause", url="medigify.com", url_width=103, logo="medigify.png",
          pitch=["Exam prep that medical", "students can afford."],
          about=["10,000+ past-paper questions. Start free,", "then Rs 299 a module for a whole year."]),
